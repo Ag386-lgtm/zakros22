@@ -1,12 +1,19 @@
-# Voice AI Agent
+# Voice AI Site
 
- voice agent يعمل على Google Colab بدون API keys.
+موقع يتيح التحدث مع الذكاء الاصطناعي بصوتك من المتصفح.
 
-## التشغيل على Colab
+## التشغيل
 
-1. افتح Colab واختر T4 GPU
-2. شغّل الأوامر التالية خلية بخلية:
+1. ارفع الملفات إلى GitHub
+2. افتح Colab واختر T4 GPU
+3. شغّل:
 
 ```python
-!pip install -q fastrtc[vad,stt,tts] ollama
-!apt-get -qq install -y espeak-ng
+!git clone https://github.com/اسم-حسابك/voice-ai-site.git
+%cd voice-ai-site
+!pip install -q -r requirements.txt
+!curl -fsSL https://ollama.com/install.sh | sh
+!nohup ollama serve &
+!sleep 5
+!ollama pull gemma3:4b
+!nohup python app.py &
