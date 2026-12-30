@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+ollama
+faster-whisper
+TTS
+python-multipart
